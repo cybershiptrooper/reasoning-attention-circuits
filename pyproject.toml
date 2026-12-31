@@ -1,0 +1,23 @@
+[project]
+name = "reasoning-attention-circuits"
+version = "0.1.0"
+description = "Code for the paper Guiding Attention Circuit Discovery with Reasoning Outcomes"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "accelerate>=0.20.0",
+    "datasets>=4.2.0",
+    "huggingface-hub>=0.35.3",
+    "liger-kernel>=0.7.0",
+    "matplotlib>=3.10",
+    "numpy<2",
+    "openai>=2.0",
+    "pandas>=2.3",
+    "python-dotenv>=1.1.1",
+    "pyyaml>=6.0",
+    "torch>=2.0.0",
+    "tqdm>=4.67",
+    "transformers>=4.30.0",
+    "vllm>=0.11.0",
+    "wandb>=0.26.1",
+]

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[oc]
+.venv/
+.env
+.DS_Store
+.vscode/
+
+# generated data and outputs
+data/collection/
+results/
+cache/
+wandb/
