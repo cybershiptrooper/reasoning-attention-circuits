@@ -5,8 +5,7 @@ except that the objective also receives, per bank continuation, the clean
 model's full forced-probe distribution at every paragraph break
 (``probe_probs``) and at the end of the continuation (``final_probs``),
 both stored by build_answer_dist_boundary_data.py, plus the weight of the
-KL term.  This is what ``boundary_answer_dist_kl_length`` needs (fix 2 of
-the 2026-09-21 meeting notes): every break is a stopping point, and the
+KL term.  This is what ``boundary_answer_dist_kl_length`` needs: every break is a stopping point, and the
 answer distribution the stops imply is matched to the bank's final-answer
 distribution.
 

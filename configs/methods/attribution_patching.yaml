@@ -1,0 +1,8 @@
+# Attribution patching on the correct-answer task.
+base_config: configs/correct_answer/gpqa8b_p08_s80_tsp40.yaml
+masking_algorithm: nodewise_attribution_sdpa
+pair_aggregation: sum
+num_ig_steps: 10
+
+output_dir: results/methods/attribution_patching
+file_name: gpqa8b_p08_s80

@@ -1,0 +1,14 @@
+# Local-connection baseline, adapted from Thought Anchors. Scores every connection once; the evaluation keeps the top ones.
+# This script reads every setting from this file: base_config and command-line overrides do not work here.
+model_name: Qwen/Qwen3-8B
+data_path: data/collection/qwen3_8b/math_open_filtered.json
+prompt_index: 4
+analysis_sentence_step: 50
+sentences_after_prefix: 5
+sentence_gap: 1
+sentence_chunk: 1
+mask_mode: prefix
+device: cuda
+seed: 42
+output_dir: results/math/local_connection
+file_name: p04_s50

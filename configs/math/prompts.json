@@ -1,0 +1,9 @@
+[
+  {
+    "prompt": "p4",
+    "step": 50,
+    "answer_bank": "results/math/answer_banks/s50/p04.json",
+    "rollout_bank": "results/math/suffixes/p04_s50.json",
+    "ta_mask": "results/math/local_connection/p04_s50_thought_anchors.json"
+  }
+]

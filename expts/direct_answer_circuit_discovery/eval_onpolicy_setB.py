@@ -39,8 +39,8 @@ def run_setA(args: Namespace, ctx: dict):
 
 
 def run_setC(args: Namespace, ctx: dict):
-    """Set C: rollouts 32 to 63 of set A of the 128-rollout file (``args.clean_path``
-    must be that file). Never used in training by any arm and disjoint from the
+    """Set C: rollouts 32 to 63 of set A of ``args.clean_path``, which must hold at
+    least 64 rollouts per set. Never used in training by any arm and disjoint from the
     published held-out set A, which is the first 32 of the same set."""
     return run_rollout_set(args, ctx, set_name="A", start=32, end=64, label="C")
 

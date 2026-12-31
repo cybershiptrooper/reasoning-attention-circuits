@@ -1,4 +1,4 @@
-# Correct-answer probability, Qwen3-8B, one mask per step, stored 5-sentence suffix.
+# Correct answer, Qwen3-8B, trained on the stored suffix.
 base_config: configs/base_answer.yaml
 masking_algorithm: nodewise_subnetwork_probing_sdpa
 objective: answer_probe_reward_gap

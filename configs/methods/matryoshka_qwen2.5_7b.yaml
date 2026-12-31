@@ -1,0 +1,14 @@
+# Matryoshka attribution on answer preservation for Qwen2.5-7B-Instruct. The model has no </think> token,
+# so a new user turn asks for the final answer and the letters have no leading space.
+# Needs the output of configs/jobs/qwen2.5_7b_aqua_p00_s30_suffixes.jsonl.
+base_config: configs/methods/matryoshka.yaml
+model_name: Qwen/Qwen2.5-7B-Instruct
+data_path: data/collection/qwen25_7b/aqua_filtered.json
+prompt_index: 0
+analysis_sentence_step: 30
+probe_suffix: "<|im_end|>\n<|im_start|>user\nWhat is your final answer? Reply with the letter only.<|im_end|>\n<|im_start|>assistant\n"
+answer_letters: ["A", "B", "C", "D", "E"]
+rollout_bank_path: results/suffixes/qwen2.5_7b_aqua_p00_s30.json
+
+output_dir: results/methods/matryoshka_qwen2.5_7b
+file_name: aqua_p00_s30

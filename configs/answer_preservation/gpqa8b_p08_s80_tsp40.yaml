@@ -1,0 +1,13 @@
+# Answer preservation, Qwen3-8B, trained on 32 suffixes sampled from the unmasked model
+# and initialized from the local-connection baseline.
+# Needs the outputs of configs/local_connection/gpqa8b_p08_s80.yaml and configs/jobs/gpqa8b_p08_s80_suffixes.jsonl.
+base_config: configs/answer_preservation/gpqa8b_p08_s80_tsp40_stored_suffix.yaml
+rollout_bank_path: results/suffixes/gpqa8b_p08_s80.json
+rollout_bank_set: B             # set B is for training, set A is held out
+continuations_per_step: 4
+clean_logits_dtype: bfloat16
+log_alpha_init_mask_path: results/local_connection/gpqa8b_p08_s80_thought_anchors.json
+log_alpha_init_mask_alpha: 0.0
+
+output_dir: results/answer_preservation/masks
+file_name: gpqa8b_p08_s80_tsp40

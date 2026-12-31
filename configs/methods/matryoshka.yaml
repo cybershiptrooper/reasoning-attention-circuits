@@ -1,0 +1,30 @@
+# Matryoshka attribution (Arora et al., 2026) on answer preservation. One run ranks all connections,
+# so the evaluation can threshold the scores at any sparsity. There is no sparsity penalty and no target sparsity.
+# Needs the output of configs/jobs/gpqa8b_p08_s80_suffixes.jsonl.
+base_config: configs/base_answer.yaml
+masking_algorithm: nodewise_matryoshka_attribution
+objective: answer_probe_kl
+sparsity_loss_mode: l0_mean     # unused, because l0_lambda is 0
+l0_lambda: 0.0
+optimizer: adam
+learning_rate: 0.05
+log_alpha_init: 0.0
+num_training_steps: 2000
+num_hc_samples_per_step: 1
+algorithm_kwargs:
+  mattr_temperature: 0.25
+  mattr_k_schedule: uniform     # number of kept connections drawn per step
+  bank_eval_every: 500
+
+model_name: Qwen/Qwen3-8B
+data_path: data/collection/qwen3_8b/gpqa_filtered.json
+prompt_index: 8
+analysis_sentence_step: 80
+
+rollout_bank_path: results/suffixes/gpqa8b_p08_s80.json
+rollout_bank_set: B
+continuations_per_step: 4
+clean_logits_dtype: bfloat16
+
+output_dir: results/methods/matryoshka
+file_name: gpqa8b_p08_s80

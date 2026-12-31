@@ -1,0 +1,17 @@
+# Matryoshka attribution on the shortening task.
+base_config: configs/shortening/aqua_p004_s198_tsp40.yaml
+masking_algorithm: nodewise_matryoshka_attribution_boundary_hazard
+target_sparsity: null
+sparsity_loss_mode: l0_mean     # unused, because l0_lambda is 0
+l0_lambda: 0.0
+optimizer: adam
+learning_rate: 0.05
+log_alpha_init: 0.0
+num_training_steps: 2000
+algorithm_kwargs:
+  mattr_temperature: 0.25
+  mattr_k_schedule: uniform
+
+output_dir: results/methods/matryoshka_shortening
+file_name: aqua_p004_s198
+checkpoint_path: results/methods/matryoshka_shortening/checkpoints/aqua_p004_s198.pt

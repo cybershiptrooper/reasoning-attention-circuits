@@ -1,0 +1,9 @@
+# A separate mask for every attention head, correct-answer task.
+base_config: configs/correct_answer/gpqa8b_p08_s80_tsp40.yaml
+mask_granularity: head
+sparsity_loss_mode: target_size_relu
+l0_lambda: 100.0
+num_hc_samples_per_step: 8
+
+output_dir: results/methods/heads_correct_answer
+file_name: gpqa8b_p08_s80_tsp40

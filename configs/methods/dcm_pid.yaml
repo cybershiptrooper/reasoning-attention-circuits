@@ -1,0 +1,16 @@
+# DCM with a PID controller on sparsity. One run saves a mask at each sparsity in snapshot_sparsities.
+# Set force_freeze_prompt to true in the evaluation job, because this mask also covers the question.
+base_config: configs/answer_preservation/gpqa8b_p08_s80_tsp40_stored_suffix.yaml
+masking_algorithm: nodewise_dcm_pid_sdpa
+freeze_prompt_sentences: false
+num_hc_samples_per_step: 1
+learning_rate: 0.3
+dcm_lr_init: 0.05
+dcm_lr_warmup_frac: 0.3
+dcm_polarization: 0.1
+pid_snapshot_hold_steps: 50
+pid_max_target_sparsity: 0.95
+snapshot_sparsities: [0.1, 0.25, 0.5, 0.75, 0.9]
+
+output_dir: results/methods/dcm_pid
+file_name: gpqa8b_p08_s80

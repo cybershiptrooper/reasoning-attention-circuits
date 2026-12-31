@@ -1,0 +1,16 @@
+# Correct answer on MATH, trained on the stored suffix.
+base_config: configs/base_answer.yaml
+masking_algorithm: nodewise_subnetwork_probing_sdpa
+objective: candidate_reward_gap
+num_hc_samples_per_step: 1
+
+data_path: data/collection/qwen3_8b/math_open_filtered.json
+model_name: Qwen/Qwen3-8B
+prompt_index: 4
+analysis_sentence_step: 50
+target_sparsity: 0.4
+
+answer_bank_path: results/math/answer_banks/s50/p04.json
+
+output_dir: results/math/correct_answer/masks
+file_name: p04_s50_tsp40

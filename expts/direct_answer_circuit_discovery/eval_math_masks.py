@@ -1,8 +1,9 @@
 """Evaluate every MATH mask of one prompt and one arm (Figure 3 metrics, open-ended answers).
 
-Arms: ``kl`` (answer-distribution masks, 8 sparsities), ``rg`` (reward-gap
-masks, 12 sparsities), ``ta`` (local baseline, thresholded at the 12
-sparsities), ``random`` (3 random masks per sparsity over the same pool).
+Arms: ``answer_preservation`` and ``correct_answer`` (one trained mask per
+sparsity), ``matryoshka`` and ``local_connection`` (one set of scores,
+thresholded at 12 sparsities), ``random`` (3 random masks per sparsity over
+the same pool).
 Each (mask, target sparsity) is binarised with top-k over the eligible pool
 (frozen prompt sentences, sentence gap 1) and scored on:
 
@@ -17,12 +18,11 @@ Each (mask, target sparsity) is binarised with top-k over the eligible pool
   KL(q_clean of the stored trace || q_masked).
 
 Writes one JSON per (arm, mask, sparsity[, random sample]) under
-``<out_root>/<arm dir>/eval_math/``; existing files are skipped.
+``results/math/<arm>/eval_math/``; existing files are skipped.
 
-Usage: uv run python -m expts.direct_answer_circuit_discovery.eval_math_masks --prompt 27 --arm kl
+Usage: uv run python -m expts.direct_answer_circuit_discovery.eval_math_masks --prompt 4 --arm answer_preservation
 
-Other directories: ``--mask_dir`` and ``--name_prefix`` select the
-mask files, ``--out_dir`` puts their results elsewhere, and ``--n_rollouts 0`` skips the sampled continuations
+Other directories: ``--mask_dir`` selects the mask files, ``--out_dir`` puts their results elsewhere, and ``--n_rollouts 0`` skips the sampled continuations
 (the ``rollouts`` block is then null).
 """
 from __future__ import annotations
@@ -50,16 +50,15 @@ from expts.direct_answer_circuit_discovery.eval_onpolicy_kl import (
 from utils.masks import NodeMask
 from utils.utils import clear_cuda
 
-DATA = "data/collection/qwen3_8b/math_merged_filtered.json"
-KLROOT = "final_results/kl_frozen/qwen3_8b/math"
-RGROOT = "final_results/reward_gap/qwen3_8b/math"
+DATA = "data/collection/qwen3_8b/math_open_filtered.json"
+ROOT = "results/math"
 SP12 = [0.01, 0.05, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99]
 ARM_DIRS = {
-    "kl": f"{KLROOT}/snp_l2lam1000_hc4_bank32_c4_tainit0_pair_g01_k05",
-    "rg": f"{RGROOT}/snp_l2lam1000_hc1_pair_g01_k05",
-    "ta": f"{KLROOT}/ta_pair_g01_k05",
-    "mattr": f"{KLROOT}/mattr_uniform_lr005_T025_s2000_bank32_c4_pair_g01_k05",
-    "random": f"{KLROOT}/random_pair_g01_k05",
+    "answer_preservation": f"{ROOT}/answer_preservation",
+    "correct_answer": f"{ROOT}/correct_answer",
+    "local_connection": f"{ROOT}/local_connection",
+    "matryoshka": f"{ROOT}/matryoshka",
+    "random": f"{ROOT}/random",
 }
 
 
@@ -67,20 +66,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--prompt", type=int, required=True)
     ap.add_argument("--arm", choices=sorted(ARM_DIRS), required=True)
-    ap.add_argument("--selection", default="results/math_paper/math7_selection.json")
+    ap.add_argument("--selection", default="configs/math/prompts.json")
     ap.add_argument("--data_path", default=DATA)
     ap.add_argument("--n_random", type=int, default=3)
     ap.add_argument("--n_rollouts", type=int, default=32)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--rows_per_forward", type=int, default=8)
-    ap.add_argument("--mask_dir", default=None, help="kl/rg: directory of the masks (default <arm dir>/masks)")
-    ap.add_argument("--name_prefix", default="", help="kl/rg: file-name prefix before fqbta_/frg_ (e.g. sv_)")
+    ap.add_argument("--mask_dir", default=None, help="directory of the trained masks (default <arm dir>/masks)")
     ap.add_argument("--out_dir", default=None, help="default <arm dir>/eval_math")
     args = ap.parse_args()
 
     sel = next(r for r in json.load(open(args.selection)) if r["prompt"] == f"p{args.prompt}")
     step = sel["step"]
-    key = f"math8b_p{args.prompt:02d}_s{step}"
+    key = f"p{args.prompt:02d}_s{step}"
     bank = json.load(open(sel["answer_bank"]))
     rbank = json.load(open(sel["rollout_bank"]))
     suffix, paths, cluster_ids = bank_paths(bank)
@@ -90,22 +88,21 @@ def main():
     # (label, NodeMask or None for random, target sparsity, random sample, mask file)
     jobs = []
     d = ARM_DIRS[args.arm]
-    if args.arm in ("kl", "rg"):
-        pre = "fqbta" if args.arm == "kl" else "frg"
+    if args.arm in ("answer_preservation", "correct_answer"):
         mask_dir = args.mask_dir or f"{d}/masks"
-        for f in sorted(glob.glob(f"{mask_dir}/{args.name_prefix}{pre}_{key}_tsp*.json")):
+        for f in sorted(glob.glob(f"{mask_dir}/{key}_tsp*.json")):
             nm = NodeMask.from_json(f)
             jobs.append((Path(f).stem, nm, float(nm.metadata["target_sparsity"]), None, f))
-    elif args.arm == "mattr":
+    elif args.arm == "matryoshka":
         # Matryoshka attribution: one ordering per prompt, thresholded at every sparsity of the grid
-        f = f"{args.mask_dir or d + '/masks'}/mattr_{key}_seed{args.seed}.json"
+        f = f"{args.mask_dir or d + '/masks'}/{key}.json"
         nm = NodeMask.from_json(f)
-        jobs = [(f"mattr_{key}_seed{args.seed}_tsp{round(s * 100):02d}", nm, s, None, f) for s in SP12]
-    elif args.arm == "ta":
+        jobs = [(f"{key}_tsp{round(s * 100):02d}", nm, s, None, f) for s in SP12]
+    elif args.arm == "local_connection":
         nm = NodeMask.from_json(sel["ta_mask"])
-        jobs = [(f"ta_{key}_tsp{round(s * 100):02d}", nm, s, None, sel["ta_mask"]) for s in SP12]
+        jobs = [(f"{key}_tsp{round(s * 100):02d}", nm, s, None, sel["ta_mask"]) for s in SP12]
     else:
-        jobs = [(f"random_{key}_tsp{round(s * 100):02d}_r{r}", None, s, r, None)
+        jobs = [(f"{key}_tsp{round(s * 100):02d}_r{r}", None, s, r, None)
                 for s in SP12 for r in range(args.n_random)]
     out_dir = args.out_dir or f"{d}/eval_math"
     jobs = [j for j in jobs if not os.path.exists(f"{out_dir}/{j[0]}.json")]

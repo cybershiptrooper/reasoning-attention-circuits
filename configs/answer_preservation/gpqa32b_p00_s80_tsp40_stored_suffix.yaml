@@ -1,4 +1,4 @@
-# Answer preservation, Qwen3-32B. device: auto shards the model over the visible GPUs (2 x 80 GB).
+# Answer preservation, Qwen3-32B, trained only on the stored suffix. device: auto shards the model over the visible GPUs (2 x 80 GB).
 base_config: configs/base_answer.yaml
 masking_algorithm: nodewise_subnetwork_probing_hc_batched
 objective: answer_probe_kl
@@ -12,5 +12,5 @@ prompt_index: 0
 analysis_sentence_step: 80
 target_sparsity: 0.4
 
-output_dir: results/answer_kl/masks
-file_name: gpqa32b_p00_s80_tsp40
+output_dir: results/answer_preservation/masks
+file_name: gpqa32b_p00_s80_tsp40_stored_suffix

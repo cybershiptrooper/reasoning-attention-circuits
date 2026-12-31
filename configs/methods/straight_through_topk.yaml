@@ -1,0 +1,9 @@
+# Straight-through top-k: keeps exactly k connections at every step. To start from equal scores
+# instead of the local-connection baseline, set log_alpha_init: 0 and log_alpha_init_mask_path: null.
+base_config: configs/answer_preservation/gpqa8b_p08_s80_tsp40.yaml
+masking_algorithm: nodewise_straight_through_topk
+l0_lambda: 0.0
+num_hc_samples_per_step: 1
+
+output_dir: results/methods/straight_through_topk
+file_name: gpqa8b_p08_s80_tsp40

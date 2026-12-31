@@ -10,7 +10,7 @@ from one learned mask of the same prompt, so every evaluator sees the same setti
 
 Usage:
   uv run python -m expts.direct_answer_circuit_discovery.build_random_masks \\
-      --template_mask results/answer_kl_bank/masks/gpqa8b_p08_s80_tsp40.json \\
+      --template_mask results/answer_preservation/masks/gpqa8b_p08_s80_tsp40.json \\
       --sparsities 0.2,0.4,0.6,0.8 --output_dir results/random/masks --file_name gpqa8b_p08_s80
 Writes <output_dir>/<file_name>_tsp<NN>.json, one mask per sparsity. Existing files are kept.
 """

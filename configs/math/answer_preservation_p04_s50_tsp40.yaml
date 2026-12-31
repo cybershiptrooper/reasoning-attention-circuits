@@ -1,0 +1,20 @@
+# Answer preservation on MATH, trained on sampled suffixes and initialized from the local-connection baseline.
+base_config: configs/base_answer.yaml
+masking_algorithm: nodewise_subnetwork_probing_candidate_rollouts
+objective: candidate_rollout_kl
+num_hc_samples_per_step: 4
+continuations_per_step: 4
+algorithm_kwargs: {rows_per_forward: 8}
+
+data_path: data/collection/qwen3_8b/math_open_filtered.json
+model_name: Qwen/Qwen3-8B
+prompt_index: 4
+analysis_sentence_step: 50
+target_sparsity: 0.4
+
+rollout_bank_path: results/math/suffixes/p04_s50.json
+log_alpha_init_mask_path: results/math/local_connection/p04_s50_thought_anchors.json
+log_alpha_init_mask_alpha: 0.0
+
+output_dir: results/math/answer_preservation/masks
+file_name: p04_s50_tsp40

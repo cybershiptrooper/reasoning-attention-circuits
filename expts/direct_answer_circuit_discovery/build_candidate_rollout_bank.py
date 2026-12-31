@@ -19,9 +19,9 @@ set C uses seed + 2000.
 
 Usage:
   uv run python -m expts.direct_answer_circuit_discovery.build_candidate_rollout_bank \
-      --data_path data/collection/qwen3_8b/math_merged_filtered.json --prompt_index 3 \
-      --analysis_sentence_step 50 --answer_bank_path results/math_paper/answer_banks/s50/p03.json \
-      --output final_results/kl_frozen/qwen3_8b/math/clean_rollouts_k32/math_idx003_s50.json
+      --data_path data/collection/qwen3_8b/math_open_filtered.json --prompt_index 4 \
+      --analysis_sentence_step 50 --answer_bank_path results/math/answer_banks/s50/p04.json \
+      --output results/math/suffixes/p04_s50.json
 """
 from __future__ import annotations
 

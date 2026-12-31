@@ -1,0 +1,1 @@
+{"kind": "clean", "group": "gpqa8b", "model_name": "Qwen/Qwen3-8B", "data_path": "data/collection/qwen3_8b/gpqa_filtered.json", "prompt_index": 8, "analysis_sentence_step": 80, "sentence_gap": 1, "mask_mode": "prefix", "answer_letters": null, "probe_suffix": null, "output": "results/suffixes/gpqa8b_p08_s80.json"}

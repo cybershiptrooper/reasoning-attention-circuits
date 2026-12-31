@@ -11,8 +11,7 @@ next-token distribution.
 The original moves the full (seq_len, vocab) fp32 log-probabilities of the
 clean run and of every suppressed run to the CPU and takes the KL there,
 holding about three such copies at once. On a 12k-15k token prefix one copy
-is 7-9 GB, which exceeds the 32 GB of host memory a one-GPU job gets
-(aqua_p006_s506 and gpqa_p023_s651 were OOM-killed on 2026-09-23/24). Here
+is 7-9 GB, which can exceed the host memory of a one-GPU job. Here
 the clean log-probabilities stay on the GPU and each KL is computed over
 ``chunk`` positions at a time, so host memory holds only the per-token KL.
 """

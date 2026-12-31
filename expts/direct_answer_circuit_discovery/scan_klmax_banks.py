@@ -57,7 +57,7 @@ from utils.masks import (
 )
 from utils.utils import clear_cuda
 
-DATA = "data/collection/qwen3_8b/math_merged_filtered.json"
+DATA = "data/collection/qwen3_8b/math_open_filtered.json"
 
 
 def cached_judge(judge_fn):
@@ -96,8 +96,8 @@ def main():
     ap.add_argument("--steps", default="20,35,50,65,80,100,120")
     ap.add_argument("--k", type=int, default=5)
     ap.add_argument("--sentence_gap", type=int, default=1)
-    ap.add_argument("--bank_root", default="results/math_paper/answer_banks")
-    ap.add_argument("--output_dir", default="results/math_paper/klmax_scan")
+    ap.add_argument("--bank_root", default="results/math/answer_banks")
+    ap.add_argument("--output_dir", default="results/math/prefix_selection")
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
 

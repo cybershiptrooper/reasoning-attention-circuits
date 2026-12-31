@@ -1176,7 +1176,7 @@ def boundary_answer_dist_kl_length_loss(
 ) -> torch.Tensor:
     """Unguarded expected length + lambda * KL(p_ref || p_predicted).
 
-    Fix 2 of the 2026-09-21 meeting notes (tab 5): instead of choosing which
+    Instead of choosing which
     paragraph breaks count as stopping points, walk every break and match
     the answer distribution the stops imply to the bank's own.  Per chain c,
     with S_{<b} the probability of not having stopped before break b and

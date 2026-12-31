@@ -1,0 +1,7 @@
+# Subnetwork probing with a hinge sparsity penalty instead of the quadratic one.
+base_config: configs/answer_preservation/gpqa8b_p08_s80_tsp40_stored_suffix.yaml
+sparsity_loss_mode: target_size_relu
+l0_lambda: 100.0
+
+output_dir: results/methods/hinge_penalty
+file_name: gpqa8b_p08_s80_tsp40

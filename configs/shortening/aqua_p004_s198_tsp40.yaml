@@ -1,4 +1,4 @@
-# Shortening, Qwen3-8B. Needs the continuation bank and boundary data (see README, section 5).
+# Shortening, Qwen3-8B. Needs the outputs of steps 1 and 2 of the shortening section in the README.
 mode: learn
 masking_algorithm: nodewise_subnetwork_probing_boundary_hazard_batched
 objective: boundary_expected_length_eligible
@@ -6,8 +6,8 @@ model_name: Qwen/Qwen3-8B
 data_path: data/collection/qwen3_8b/aqua.json
 prompt_index: 4
 analysis_sentence_step: 198
-answer_bank_path: results/termination/banks_root/banks/aqua_p004_s198.json
-boundary_data_path: results/termination/boundary_data/aqua_p004_s198.json
+answer_bank_path: results/shortening/banks/aqua_p004_s198.json
+boundary_data_path: results/shortening/boundary_data/aqua_p004_s198.json
 probe_suffix: " </think> I think the answer is"
 
 mask_mode: prefix
@@ -34,8 +34,8 @@ log_every: 10
 seed: 42
 device: cuda
 
-output_dir: results/termination/masks
+output_dir: results/shortening/masks
 file_name: aqua_p004_s198_tsp40
-checkpoint_path: results/termination/checkpoints/aqua_p004_s198_tsp40.pt
+checkpoint_path: results/shortening/checkpoints/aqua_p004_s198_tsp40.pt
 checkpoint_every: 50
 resume_from_checkpoint: true

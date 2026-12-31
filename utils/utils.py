@@ -57,7 +57,7 @@ MODEL_METADATA = {
         "reasoning": False,
     },
     # Qwen 2.5 instruct (non-reasoning; gets the "Let's think step by step."
-    # assistant prefill). Non-reasoning pilot for the rebuttal, 2026-11-08.
+    # assistant prefill).
     "Qwen/Qwen2.5-7B-Instruct": {
         "nickname": "qwen25_7b",
         "reasoning": False,

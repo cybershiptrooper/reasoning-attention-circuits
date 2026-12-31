@@ -1,0 +1,8 @@
+# Matryoshka attribution on the correct-answer task, trained on the stored suffix.
+base_config: configs/methods/matryoshka.yaml
+objective: answer_probe_reward_gap
+rollout_bank_path: null
+continuations_per_step: null
+
+output_dir: results/methods/matryoshka_correct_answer
+file_name: gpqa8b_p08_s80

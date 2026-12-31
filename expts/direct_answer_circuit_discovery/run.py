@@ -211,7 +211,7 @@ def build_parser() -> argparse.ArgumentParser:
     # the sentence-pair cell (autograd sums over its token pairs), which is
     # the quantity whose top-k ranking approximates the effect of zeroing the
     # cell; "mean" divides by |sent_i|*|sent_j| and down-weights long
-    # sentence pairs. Default was "mean" until 2026-09-19.
+    # sentence pairs.
     parser.add_argument(
         "--pair_aggregation", choices=["sum", "mean", "median", "max"],
         default="sum",
@@ -366,9 +366,7 @@ def main():
     # trainer / ~+1% for the HC-batched trainer on Qwen3-8B (hc = 4),
     # +0.4% batched on Qwen3-32B; the cost is the memory-efficient
     # attention backward serializing its split-key accumulation. Both
-    # trainers rerun bit-identically under a fixed seed
-    # (results/snp_sweep/hc_batched_validation/equivalence_summary.json,
-    # results/snp_sweep/det_fill_off_check/summary.json).
+    # trainers rerun bit-identically under a fixed seed.
     if getattr(args, "deterministic_algorithms", False):
         import os
         import torch
@@ -382,8 +380,7 @@ def main():
         # Switched off here: same-seed rerun pairs of both SNP trainers
         # (Qwen3-8B) and the batched trainer (Qwen3-32B) stay
         # bit-identical without it, and fill-on/fill-off runs of the same
-        # seed are themselves bit-identical
-        # (results/snp_sweep/det_fill_off_check/summary.json).
+        # seed are themselves bit-identical.
         torch.utils.deterministic.fill_uninitialized_memory = False
         print("[run] torch.use_deterministic_algorithms(True) enabled "
               f"(CUBLAS_WORKSPACE_CONFIG={os.environ['CUBLAS_WORKSPACE_CONFIG']}, "
